@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bismillah Telecom WiFi</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#eef2f7;color:#172033;
+  font-family:Arial,sans-serif;
+}
+header{
+  background:#075e46;color:white;
+  padding:25px 15px;text-align:center;
+}
+main{max-width:480px;margin:25px auto;padding:15px}
+.card{
+  background:white;padding:20px;margin-bottom:15px;
+  border-radius:15px;box-shadow:0 3px 12px #0001;
+}
+.plan{
+  border:1px solid #ddd;padding:15px;
+  border-radius:12px;margin:12px 0;
+}
+.price{font-size:24px;font-weight:bold;color:#07845b}
+button{
+  width:100%;padding:13px;border:0;border-radius:9px;
+  background:#07845b;color:white;font-size:16px;
+  cursor:pointer;
+}
+input,select{
+  width:100%;padding:13px;margin:9px 0;
+  border:1px solid #ccc;border-radius:8px;
+}
+footer{text-align:center;color:#666;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Bismillah Telecom</h1>
+<p>Personal WiFi Hotspot Service</p>
+</header>
+
+<main>
+<div class="card">
+<h2>WiFi প্যাকেজ নির্বাচন করুন</h2>
+
+<div class="plan">
+<h3>১ ঘণ্টা</h3>
+<div class="price">৳১০</div>
+<button onclick="choose('১ ঘণ্টা',10)">নির্বাচন করুন</button>
+</div>
+
+<div class="plan">
+<h3>১ দিন</h3>
+<div class="price">৳৩০</div>
+<button onclick="choose('১ দিন',30)">নির্বাচন করুন</button>
+</div>
+
+<div class="plan">
+<h3>৩০ দিন</h3>
+<div class="price">৳২০০</div>
+<button onclick="choose('৩০ দিন',200)">নির্বাচন করুন</button>
+</div>
+</div>
+
+<div class="card">
+<h2>পেমেন্ট তথ্য</h2>
+<p id="selected">প্রথমে একটি প্যাকেজ নির্বাচন করুন।</p>
+
+<form onsubmit="submitPayment(event)">
+<input id="phone" type="tel"
+placeholder="আপনার মোবাইল নম্বর" required>
+
+<select id="method">
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
+</select>
+
+<input id="trx" placeholder="Transaction ID" required>
+
+<button type="submit">পেমেন্ট তথ্য জমা দিন</button>
+</form>
+
+<p id="message"></p>
+</div>
+</main>
+
+<footer>
+© Bismillah Telecom WiFi
+</footer>
+
+<script>
+let packageName="",amount=0;
+
+function choose(name,price){
+ packageName=name;
+ amount=price;
+ document.getElementById("selected").innerText=
+ name+" - ৳"+price;
+}
+
+function submitPayment(e){
+ e.preventDefault();
+ if(!packageName){
+  alert("আগে প্যাকেজ নির্বাচন করুন");
+  return;
+ }
+ document.getElementById("message").innerText=
+ "ডেমো: "+packageName+" এর পেমেন্ট তথ্য প্রস্তুত। এখনো সার্ভারে জমা বা যাচাই হচ্ছে না।";
+}
+</script>
+
+</body>
+</html>
