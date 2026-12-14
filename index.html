@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bismillah Telecom WiFi</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -30,13 +31,16 @@ button{
   background:#07845b;color:white;font-size:16px;
   cursor:pointer;
 }
+button:disabled{opacity:.6;cursor:not-allowed}
 input,select{
   width:100%;padding:13px;margin:9px 0;
   border:1px solid #ccc;border-radius:8px;
 }
 footer{text-align:center;color:#666;padding:20px}
+#message{font-weight:bold;line-height:1.6}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -45,48 +49,60 @@ footer{text-align:center;color:#666;padding:20px}
 </header>
 
 <main>
+
 <div class="card">
 <h2>WiFi প্যাকেজ নির্বাচন করুন</h2>
 
 <div class="plan">
 <h3>১ ঘণ্টা</h3>
 <div class="price">৳১০</div>
-<button onclick="choose('১ ঘণ্টা',10)">নির্বাচন করুন</button>
+<button type="button" onclick="choose('১ ঘণ্টা',10)">নির্বাচন করুন</button>
 </div>
 
 <div class="plan">
 <h3>১ দিন</h3>
 <div class="price">৳৩০</div>
-<button onclick="choose('১ দিন',30)">নির্বাচন করুন</button>
+<button type="button" onclick="choose('১ দিন',30)">নির্বাচন করুন</button>
 </div>
 
 <div class="plan">
 <h3>৩০ দিন</h3>
 <div class="price">৳২০০</div>
-<button onclick="choose('৩০ দিন',200)">নির্বাচন করুন</button>
+<button type="button" onclick="choose('৩০ দিন',200)">নির্বাচন করুন</button>
 </div>
 </div>
 
 <div class="card">
 <h2>পেমেন্ট তথ্য</h2>
+
 <p id="selected">প্রথমে একটি প্যাকেজ নির্বাচন করুন।</p>
 
-<form onsubmit="submitPayment(event)">
-<input id="phone" type="tel"
-placeholder="আপনার মোবাইল নম্বর" required>
+<form id="paymentForm">
 
-<select id="method">
+<input id="phone" type="tel"
+placeholder="আপনার মোবাইল নম্বর"
+pattern="01[0-9]{9}"
+title="১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন"
+required>
+
+<select id="method" required>
 <option value="bKash">bKash</option>
 <option value="Nagad">Nagad</option>
 </select>
 
-<input id="trx" placeholder="Transaction ID" required>
+<input id="trx"
+placeholder="Transaction ID"
+required>
 
-<button type="submit">পেমেন্ট তথ্য জমা দিন</button>
+<button id="submitBtn" type="submit">
+পেমেন্ট তথ্য জমা দিন
+</button>
+
 </form>
 
-<p id="message"></p>
+<p id="message" role="status"></p>
 </div>
+
 </main>
 
 <footer>
@@ -94,24 +110,85 @@ placeholder="আপনার মোবাইল নম্বর" required>
 </footer>
 
 <script>
-let packageName="",amount=0;
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyydi33pQTdT_V8NY5Czj_Zwx2Ibd1_bFzMqSCal_wzbkQL9ysAQecNev4FHKfVuRJgvQ/exec";
+
+let packageName = "";
+let amount = 0;
 
 function choose(name,price){
- packageName=name;
- amount=price;
- document.getElementById("selected").innerText=
- name+" - ৳"+price;
+  packageName = name;
+  amount = price;
+
+  document.getElementById("selected").innerText =
+    name + " - ৳" + price;
+
+  document.getElementById("message").innerText = "";
 }
 
-function submitPayment(e){
- e.preventDefault();
- if(!packageName){
-  alert("আগে প্যাকেজ নির্বাচন করুন");
-  return;
- }
- document.getElementById("message").innerText=
- "ডেমো: "+packageName+" এর পেমেন্ট তথ্য প্রস্তুত। এখনো সার্ভারে জমা বা যাচাই হচ্ছে না।";
-}
+document.getElementById("paymentForm")
+.addEventListener("submit", async function(e){
+
+  e.preventDefault();
+
+  if(!packageName){
+    alert("আগে একটি প্যাকেজ নির্বাচন করুন");
+    return;
+  }
+
+  const phone = document.getElementById("phone").value.trim();
+  const method = document.getElementById("method").value;
+  const transactionId = document.getElementById("trx").value.trim();
+
+  const button = document.getElementById("submitBtn");
+  const message = document.getElementById("message");
+
+  const data = new URLSearchParams();
+
+  data.append("phone", phone);
+  data.append("package", packageName + " - ৳" + amount);
+  data.append("method", method);
+  data.append("transactionId", transactionId);
+
+  button.disabled = true;
+  button.innerText = "জমা হচ্ছে...";
+  message.innerText = "অনুগ্রহ করে অপেক্ষা করুন...";
+
+  try {
+
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    });
+
+    message.innerText =
+      "আপনার তথ্য জমা দেওয়ার অনুরোধ পাঠানো হয়েছে। " +
+      "অ্যাডমিন যাচাই করার পর জানানো হবে।";
+
+    document.getElementById("paymentForm").reset();
+
+    packageName = "";
+    amount = 0;
+
+    document.getElementById("selected").innerText =
+      "প্রথমে একটি প্যাকেজ নির্বাচন করুন।";
+
+  } catch(error) {
+
+    message.innerText =
+      "সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+
+  } finally {
+
+    button.disabled = false;
+    button.innerText = "পেমেন্ট তথ্য জমা দিন";
+
+  }
+
+});
+
 </script>
 
 </body>
