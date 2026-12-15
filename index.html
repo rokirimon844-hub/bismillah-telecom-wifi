@@ -1,195 +1,136 @@
-
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e46">
 <title>Bismillah Telecom WiFi</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;background:#eef2f7;color:#172033;
-  font-family:Arial,sans-serif;
-}
-header{
-  background:#075e46;color:white;
-  padding:25px 15px;text-align:center;
-}
-main{max-width:480px;margin:25px auto;padding:15px}
-.card{
-  background:white;padding:20px;margin-bottom:15px;
-  border-radius:15px;box-shadow:0 3px 12px #0001;
-}
-.plan{
-  border:1px solid #ddd;padding:15px;
-  border-radius:12px;margin:12px 0;
-}
-.price{font-size:24px;font-weight:bold;color:#07845b}
-button{
-  width:100%;padding:13px;border:0;border-radius:9px;
-  background:#07845b;color:white;font-size:16px;
-  cursor:pointer;
-}
+body{margin:0;background:#eef2f7;color:#172033;font-family:Arial,"Noto Sans Arabic",sans-serif}
+header{background:linear-gradient(135deg,#064e3b,#07845b);color:#fff;padding:24px 15px;text-align:center}
+header h1{margin:0 0 8px;font-size:28px}
+header p{margin:0;opacity:.92}
+.lang-wrap{max-width:480px;margin:14px auto 0;padding:0 15px;display:flex;justify-content:flex-end}
+.lang-btn{width:auto;padding:9px 15px;background:#fff;color:#075e46;border:1px solid #07845b;font-weight:bold}
+main{max-width:480px;margin:14px auto 25px;padding:15px}
+.card{background:#fff;padding:20px;margin-bottom:15px;border-radius:15px;box-shadow:0 3px 12px #0001}
+.card h2{margin-top:0;font-size:21px}
+.plan{border:1px solid #dce5e1;padding:15px;border-radius:12px;margin:12px 0}
+.plan h3{margin:0 0 8px}
+.price{font-size:24px;font-weight:bold;color:#07845b;margin-bottom:12px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#07845b;color:white;font-size:16px;cursor:pointer}
 button:disabled{opacity:.6;cursor:not-allowed}
-input,select{
-  width:100%;padding:13px;margin:9px 0;
-  border:1px solid #ccc;border-radius:8px;
-}
+input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:8px;background:#fff;font-size:15px}
 footer{text-align:center;color:#666;padding:20px}
-#message{font-weight:bold;line-height:1.6}
+#message{font-weight:bold;line-height:1.7}
+body[dir="rtl"]{text-align:right}
+body[dir="rtl"] .lang-wrap{justify-content:flex-start}
+body[dir="rtl"] input,body[dir="rtl"] select{direction:rtl;text-align:right}
+body[dir="rtl"] #trx{direction:ltr;text-align:left}
+@media(max-width:420px){header h1{font-size:24px}.card{padding:16px}}
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>Bismillah Telecom</h1>
-<p>Personal WiFi Hotspot Service</p>
+<p data-i18n="tagline">Personal WiFi Hotspot Service</p>
 </header>
-
+<div class="lang-wrap">
+<button class="lang-btn" id="langToggle" type="button" aria-label="Change language">العربية</button>
+</div>
 <main>
-
-<div class="card">
-<h2>WiFi প্যাকেজ নির্বাচন করুন</h2>
-
+<section class="card">
+<h2 data-i18n="packagesTitle">WiFi প্যাকেজ নির্বাচন করুন</h2>
 <div class="plan">
-<h3>১ ঘণ্টা</h3>
+<h3 data-i18n="oneHour">১ ঘণ্টা</h3>
 <div class="price">৳১০</div>
-<button type="button" onclick="choose('১ ঘণ্টা',10)">নির্বাচন করুন</button>
+<button type="button" onclick="choose('hour',10)" data-i18n="choose">নির্বাচন করুন</button>
 </div>
-
 <div class="plan">
-<h3>১ দিন</h3>
+<h3 data-i18n="oneDay">১ দিন</h3>
 <div class="price">৳৩০</div>
-<button type="button" onclick="choose('১ দিন',30)">নির্বাচন করুন</button>
+<button type="button" onclick="choose('day',30)" data-i18n="choose">নির্বাচন করুন</button>
 </div>
-
 <div class="plan">
-<h3>৩০ দিন</h3>
+<h3 data-i18n="thirtyDays">৩০ দিন</h3>
 <div class="price">৳২০০</div>
-<button type="button" onclick="choose('৩০ দিন',200)">নির্বাচন করুন</button>
+<button type="button" onclick="choose('month',200)" data-i18n="choose">নির্বাচন করুন</button>
 </div>
-</div>
-
-<div class="card">
-<h2>পেমেন্ট তথ্য</h2>
-
-<p id="selected">প্রথমে একটি প্যাকেজ নির্বাচন করুন।</p>
-
+</section>
+<section class="card">
+<h2 data-i18n="paymentTitle">পেমেন্ট তথ্য</h2>
+<p id="selected" data-i18n="selectFirst">প্রথমে একটি প্যাকেজ নির্বাচন করুন।</p>
 <form id="paymentForm">
-
-<input id="phone" type="tel"
-placeholder="আপনার মোবাইল নম্বর"
-pattern="01[0-9]{9}"
-title="১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন"
-required>
-
-<select id="method" required>
+<input id="phone" type="tel" placeholder="আপনার মোবাইল নম্বর" data-i18n-placeholder="phonePlaceholder" pattern="01[0-9]{9}" title="১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন" required>
+<select id="method" required aria-label="Payment method">
 <option value="bKash">bKash</option>
 <option value="Nagad">Nagad</option>
 </select>
-
-<input id="trx"
-placeholder="Transaction ID"
-required>
-
-<button id="submitBtn" type="submit">
-পেমেন্ট তথ্য জমা দিন
-</button>
-
+<input id="trx" placeholder="Transaction ID" data-i18n-placeholder="trxPlaceholder" required>
+<button id="submitBtn" type="submit" data-i18n="submit">পেমেন্ট তথ্য জমা দিন</button>
 </form>
-
-<p id="message" role="status"></p>
-</div>
-
+<p id="message" role="status" aria-live="polite"></p>
+</section>
 </main>
-
-<footer>
-© Bismillah Telecom WiFi
-</footer>
-
+<footer>© Bismillah Telecom WiFi</footer>
 <script>
-
-const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbyydi33pQTdT_V8NY5Czj_Zwx2Ibd1_bFzMqSCal_wzbkQL9ysAQecNev4FHKfVuRJgvQ/exec";
-
-let packageName = "";
-let amount = 0;
-
-function choose(name,price){
-  packageName = name;
-  amount = price;
-
-  document.getElementById("selected").innerText =
-    name + " - ৳" + price;
-
-  document.getElementById("message").innerText = "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyydi33pQTdT_V8NY5Czj_Zwx2Ibd1_bFzMqSCal_wzbkQL9ysAQecNev4FHKfVuRJgvQ/exec";
+const translations = {
+bn:{
+tagline:"Personal WiFi Hotspot Service",packagesTitle:"WiFi প্যাকেজ নির্বাচন করুন",oneHour:"১ ঘণ্টা",oneDay:"১ দিন",thirtyDays:"৩০ দিন",choose:"নির্বাচন করুন",paymentTitle:"পেমেন্ট তথ্য",selectFirst:"প্রথমে একটি প্যাকেজ নির্বাচন করুন।",phonePlaceholder:"আপনার মোবাইল নম্বর",trxPlaceholder:"Transaction ID",submit:"পেমেন্ট তথ্য জমা দিন",sending:"জমা হচ্ছে...",wait:"অনুগ্রহ করে অপেক্ষা করুন...",sent:"আপনার তথ্য জমা দেওয়ার অনুরোধ পাঠানো হয়েছে। অ্যাডমিন যাচাই করার পর জানানো হবে।",connectionError:"সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।",chooseAlert:"আগে একটি প্যাকেজ নির্বাচন করুন।",phoneTitle:"১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন",language:"العربية",selected:"নির্বাচিত প্যাকেজ"
+},
+ar:{
+tagline:"خدمة الإنترنت اللاسلكي الشخصي",packagesTitle:"اختر باقة الواي فاي",oneHour:"ساعة واحدة",oneDay:"يوم واحد",thirtyDays:"٣٠ يومًا",choose:"اختر هذه الباقة",paymentTitle:"معلومات الدفع",selectFirst:"يرجى اختيار باقة أولاً.",phonePlaceholder:"أدخل رقم هاتفك البنغلاديشي",trxPlaceholder:"رقم المعاملة (Transaction ID)",submit:"إرسال معلومات الدفع",sending:"جارٍ الإرسال...",wait:"يرجى الانتظار...",sent:"تم إرسال طلبك. سيُبلغك المسؤول بعد مراجعة الدفع.",connectionError:"حدثت مشكلة في الاتصال. حاول مرة أخرى.",chooseAlert:"يرجى اختيار باقة أولاً.",phoneTitle:"أدخل رقم هاتف بنغلاديشيًا مكوّنًا من ١١ رقمًا",language:"বাংলা",selected:"الباقة المختارة"
 }
-
-document.getElementById("paymentForm")
-.addEventListener("submit", async function(e){
-
-  e.preventDefault();
-
-  if(!packageName){
-    alert("আগে একটি প্যাকেজ নির্বাচন করুন");
-    return;
-  }
-
-  const phone = document.getElementById("phone").value.trim();
-  const method = document.getElementById("method").value;
-  const transactionId = document.getElementById("trx").value.trim();
-
-  const button = document.getElementById("submitBtn");
-  const message = document.getElementById("message");
-
-  const data = new URLSearchParams();
-
-  data.append("phone", phone);
-  data.append("package", packageName + " - ৳" + amount);
-  data.append("method", method);
-  data.append("transactionId", transactionId);
-
-  button.disabled = true;
-  button.innerText = "জমা হচ্ছে...";
-  message.innerText = "অনুগ্রহ করে অপেক্ষা করুন...";
-
-  try {
-
-    await fetch(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: data
-    });
-
-    message.innerText =
-      "আপনার তথ্য জমা দেওয়ার অনুরোধ পাঠানো হয়েছে। " +
-      "অ্যাডমিন যাচাই করার পর জানানো হবে।";
-
-    document.getElementById("paymentForm").reset();
-
-    packageName = "";
-    amount = 0;
-
-    document.getElementById("selected").innerText =
-      "প্রথমে একটি প্যাকেজ নির্বাচন করুন।";
-
-  } catch(error) {
-
-    message.innerText =
-      "সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
-
-  } finally {
-
-    button.disabled = false;
-    button.innerText = "পেমেন্ট তথ্য জমা দিন";
-
-  }
-
+};
+let language="bn", packageKey="", amount=0;
+const packageLabels={bn:{hour:"১ ঘণ্টা",day:"১ দিন",month:"৩০ দিন"},ar:{hour:"ساعة واحدة",day:"يوم واحد",month:"٣٠ يومًا"}};
+function setLanguage(next){
+ language=next;
+ document.documentElement.lang=next;
+ document.documentElement.dir=next==="ar"?"rtl":"ltr";
+ document.body.dir=next==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;el.textContent=translations[next][key]});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const key=el.dataset.i18nPlaceholder;el.placeholder=translations[next][key]});
+ document.getElementById("phone").title=translations[next].phoneTitle;
+ document.getElementById("langToggle").textContent=translations[next].language;
+ updateSelected();
+}
+document.getElementById("langToggle").addEventListener("click",()=>setLanguage(language==="bn"?"ar":"bn"));
+function choose(key,price){
+ packageKey=key; amount=price; updateSelected();
+ document.getElementById("message").textContent="";
+}
+function updateSelected(){
+ const t=translations[language];
+ document.getElementById("selected").textContent=packageKey
+ ?t.selected+": "+packageLabels[language][packageKey]+" - ৳"+amount
+ :t.selectFirst;
+}
+document.getElementById("paymentForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const t=translations[language];
+ if(!packageKey){alert(t.chooseAlert);return;}
+ const phone=document.getElementById("phone").value.trim();
+ const method=document.getElementById("method").value;
+ const transactionId=document.getElementById("trx").value.trim();
+ const button=document.getElementById("submitBtn");
+ const message=document.getElementById("message");
+ const data=new URLSearchParams();
+ data.append("phone",phone);
+ data.append("package",packageLabels.bn[packageKey]+" - ৳"+amount);
+ data.append("method",method);
+ data.append("transactionId",transactionId);
+ button.disabled=true;button.textContent=t.sending;message.textContent=t.wait;
+ try{
+  await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:data});
+  message.textContent=t.sent;
+  document.getElementById("paymentForm").reset();
+  packageKey="";amount=0;updateSelected();
+ }catch(error){message.textContent=t.connectionError;}
+ finally{button.disabled=false;button.textContent=t.submit;}
 });
-
 </script>
-
 </body>
 </html>
