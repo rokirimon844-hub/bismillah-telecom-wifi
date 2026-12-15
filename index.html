@@ -19,6 +19,51 @@
 body[dir="rtl"] .hero:before{right:auto;left:6%}body[dir="rtl"] .popular{right:auto;left:20px}body[dir="rtl"] .field{text-align:right}body[dir="rtl"] .field#trx{direction:ltr;text-align:left}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:36px 28px;min-height:0}.hero-art{display:none}.plans{grid-template-columns:1fr}.plan{padding:22px}.plan-desc{min-height:0}.payment-layout{grid-template-columns:1fr}.section-head{margin-top:36px}.secure-note{display:none}}
 @media(max-width:430px){.shell{padding:0 15px}.topbar{padding:14px 0}.hero{border-radius:22px;padding:32px 22px}.hero h1{font-size:34px}.section-head h2{font-size:23px}.pay-info,.pay-form{padding:22px}.brand-name{font-size:15px}}
+
+/* Visual refresh: closer to the approved bright WiFi mockup */
+body{background:#f5fbff;color:#10233b}
+.topbar{padding:14px 0;gap:18px}
+.brand-mark{background:linear-gradient(145deg,#00c66a,#087a58);border-radius:50%;color:#fff;font-size:27px;box-shadow:0 5px 15px #00a85b35}
+.brand-name{font-size:20px;color:#07552f}
+.brand-sub{letter-spacing:.5px}
+.lang-btn{border-color:#dce9e2;box-shadow:0 4px 12px #0b553012}
+.hero{background:linear-gradient(115deg,#e8f8ff 0%,#d7f0ff 47%,#e8fff0 100%);color:#10233b;border:1px solid #c8e9f4;border-radius:22px;min-height:320px;padding:42px 48px;box-shadow:0 10px 28px #0a5d8010}
+.hero:before{border-color:#0b9c5b22;box-shadow:0 0 0 35px #0b9c5b08,0 0 0 75px #0b9c5b05}
+.eyebrow{background:linear-gradient(90deg,#008c4a,#23c76b);color:#fff;border-radius:99px;padding:9px 15px;letter-spacing:.3px}
+.dot{background:#d7ff8c}
+.hero h1{color:#064c2e;text-shadow:0 1px #fff;letter-spacing:-.8px}
+.hero p{color:#34546b}
+.hero-art{width:205px;height:205px;border:0;border-radius:0;background:transparent;position:relative}
+.hero-art:before{content:"🛜";font-size:105px;filter:drop-shadow(0 8px 12px #008c4a25)}
+.wifi-icon{display:none}
+.section-head{margin:35px 0 20px}
+.section-head h2{color:#07552f}
+.plans{gap:15px}
+.plan{border-radius:20px;text-align:center;padding:25px 20px;background:linear-gradient(160deg,#fff,#eff7ff);border:2px solid #b8dfff;box-shadow:0 7px 20px #1373a00d}
+.plan:nth-child(2){background:linear-gradient(160deg,#fff,#e9ffed);border-color:#26c66a}
+.plan:nth-child(3){background:linear-gradient(160deg,#fff,#f8efff);border-color:#dfbaff}
+.plan.featured{border-width:2px}
+.popular{background:#ffdc4d;color:#684100}
+.plan-label{color:#547083}
+.plan h3{font-size:25px;color:#10233b}
+.price{display:block;background:linear-gradient(90deg,#00a94f,#00c96b);color:#fff;border-radius:999px;padding:2px 10px;margin:13px 0 16px}
+.price small{color:#eafff1}
+.plan-desc{min-height:42px;color:#526a7b}
+.choose-btn{background:linear-gradient(90deg,#087a58,#00ae62);color:#fff;border-radius:12px}
+.choose-btn:hover,.choose-btn.active{background:#075c3c}
+.payment-layout{grid-template-columns:1fr 1fr}
+.pay-info{background:linear-gradient(145deg,#e8fff1,#f1fbff);color:#102d23;border:1px solid #c5eed7}
+.pay-info h2{color:#07552f}
+.pay-info>p,.pay-step{color:#426458}
+.step-no{background:#d8f8e4;color:#087a58}
+.pay-form{border-color:#d7e9df}
+.selected-box{background:#eaf9ef;border-color:#ccebd7}
+.submit-btn{background:linear-gradient(90deg,#008e4d,#00bd65)}
+footer{background:linear-gradient(100deg,#062c20,#075a36);color:#e3fff0}
+.footer-inner{color:#e3fff0}
+body[dir="rtl"] .hero-art:before{right:auto;left:auto}
+@media(max-width:760px){.hero{padding:32px 24px}.hero-art{display:none}.payment-layout{grid-template-columns:1fr}.plan{text-align:center}}
+
 </style>
 </head>
 <body>
@@ -54,13 +99,15 @@ body[dir="rtl"] .hero:before{right:auto;left:6%}body[dir="rtl"] .popular{right:a
 <p class="hint" data-i18n="hint">Transaction ID জমা দিলেই পেমেন্ট নিশ্চিত হয় না। অ্যাডমিন যাচাই করার পর সংযোগ চালু হবে।</p><p class="message" id="message" role="status" aria-live="polite"></p>
 </form></div>
 </section>
+
+<section class="feature-strip" style="margin:0 0 48px;background:#fff;border:1px solid #dceee4;border-radius:20px;padding:22px;box-shadow:0 8px 24px #10251f08"><h2 style="margin:0 0 18px;text-align:center;color:#07552f;font-size:22px" data-i18n="featureTitle">আমাদের সেবার সুবিধা</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center"><div style="padding:12px;background:#f0f8ff;border-radius:14px"><div style="font-size:28px">⚡</div><b data-i18n="feature1">দ্রুত ইন্টারনেট</b></div><div style="padding:12px;background:#effbf2;border-radius:14px"><div style="font-size:28px">🛡️</div><b data-i18n="feature2">নিরাপদ সংযোগ</b></div><div style="padding:12px;background:#f8f1ff;border-radius:14px"><div style="font-size:28px">📶</div><b data-i18n="feature3">সহজ WiFi ব্যবহার</b></div></div></section>
 </div>
 <footer><div class="shell footer-inner"><span>© <span id="year"></span> Bismillah Telecom</span><span data-i18n="footerText">আপনার স্থানীয় WiFi সেবা</span></div></footer>
 <script>
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbyydi33pQTdT_V8NY5Czj_Zwx2Ibd1_bFzMqSCal_wzbkQL9ysAQecNev4FHKfVuRJgvQ/exec";
 const translations={
-bn:{eyebrow:"LOCAL WIFI SERVICE",heroTitle:"দ্রুত ও সহজ WiFi, আপনার হাতেই",heroText:"আপনার প্রয়োজন অনুযায়ী প্যাকেজ বেছে নিন। পেমেন্টের তথ্য জমা দিন, যাচাই শেষে সংযোগ চালু করা হবে।",plansTitle:"আপনার WiFi প্যাকেজ",plansSub:"সাশ্রয়ী প্যাকেজ থেকে বেছে নিন",instantNote:"সহজ পেমেন্ট • দ্রুত যাচাই",shortUse:"স্বল্প সময়",hour:"১ ঘণ্টা",only:"/ প্যাকেজ",hourDesc:"দ্রুত কাজ বা অল্প সময়ের ব্যবহারের জন্য।",dailyUse:"প্রতিদিনের ব্যবহার",day:"১ দিন",dayDesc:"সারাদিন অনলাইন থাকার সুবিধাজনক প্যাকেজ।",monthlyUse:"মাসিক ব্যবহার",month:"৩০ দিন",monthDesc:"নিয়মিত ব্যবহারের জন্য সাশ্রয়ী প্যাকেজ।",popular:"জনপ্রিয়",choose:"প্যাকেজ নিন",howTitle:"কীভাবে সংযোগ পাবেন?",howText:"প্যাকেজ নির্বাচন করে নিচের ধাপগুলো অনুসরণ করুন।",step1:"আপনার পছন্দের WiFi প্যাকেজ নির্বাচন করুন।",step2:"bKash বা Nagad দিয়ে পেমেন্ট করুন।",step3:"মোবাইল নম্বর ও Transaction ID জমা দিন।",step4:"অ্যাডমিন পেমেন্ট যাচাই করার পর সংযোগ চালু করবেন।",paymentTitle:"পেমেন্ট তথ্য জমা দিন",paymentSub:"সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন।",selectFirst:"প্রথমে একটি প্যাকেজ নির্বাচন করুন।",phoneLabel:"মোবাইল নম্বর",methodLabel:"পেমেন্ট মাধ্যম",trxLabel:"Transaction ID",submit:"পেমেন্ট তথ্য জমা দিন",hint:"Transaction ID জমা দিলেই পেমেন্ট নিশ্চিত হয় না। অ্যাডমিন যাচাই করার পর সংযোগ চালু হবে।",sending:"জমা হচ্ছে...",wait:"অনুগ্রহ করে অপেক্ষা করুন...",sent:"অনুরোধ পাঠানো হয়েছে। পেমেন্ট যাচাই না হওয়া পর্যন্ত সংযোগ নিশ্চিত নয়।",connectionError:"সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।",chooseAlert:"আগে একটি প্যাকেজ নির্বাচন করুন।",phoneTitle:"১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন",selected:"নির্বাচিত প্যাকেজ",footerText:"আপনার স্থানীয় WiFi সেবা",language:"العربية",phonePlaceholder:"01XXXXXXXXX",trxPlaceholder:"আপনার Transaction ID"},
-ar:{eyebrow:"خدمة واي فاي محلية",heroTitle:"إنترنت سريع وسهل بين يديك",heroText:"اختر الباقة المناسبة لك وأرسل معلومات الدفع. سيتم تفعيل الاتصال بعد التحقق.",plansTitle:"باقات الواي فاي",plansSub:"اختر الباقة المناسبة بسعر مناسب",instantNote:"دفع سهل • تحقق سريع",shortUse:"استخدام قصير",hour:"ساعة واحدة",only:"/ الباقة",hourDesc:"للمهام السريعة أو الاستخدام لفترة قصيرة.",dailyUse:"استخدام يومي",day:"يوم واحد",dayDesc:"باقة مناسبة للبقاء متصلاً طوال اليوم.",monthlyUse:"استخدام شهري",month:"٣٠ يومًا",monthDesc:"باقة اقتصادية للاستخدام المنتظم.",popular:"الأكثر شيوعًا",choose:"اختر الباقة",howTitle:"كيف تحصل على الاتصال؟",howText:"اختر باقتك واتبع الخطوات التالية.",step1:"اختر باقة الواي فاي المناسبة.",step2:"ادفع باستخدام bKash أو Nagad.",step3:"أرسل رقم الهاتف ورقم المعاملة.",step4:"سيتم تفعيل الاتصال بعد مراجعة الدفع من المسؤول.",paymentTitle:"إرسال معلومات الدفع",paymentSub:"يرجى ملء النموذج بمعلومات صحيحة.",selectFirst:"يرجى اختيار باقة أولاً.",phoneLabel:"رقم الهاتف",methodLabel:"طريقة الدفع",trxLabel:"رقم المعاملة",submit:"إرسال معلومات الدفع",hint:"إرسال رقم المعاملة لا يؤكد الدفع. سيتم تفعيل الاتصال بعد التحقق من المسؤول.",sending:"جارٍ الإرسال...",wait:"يرجى الانتظار...",sent:"تم إرسال الطلب. لم يتم تأكيد الاتصال حتى يتم التحقق من الدفع.",connectionError:"حدث خطأ في الاتصال. حاول مرة أخرى.",chooseAlert:"يرجى اختيار باقة أولاً.",phoneTitle:"أدخل رقم هاتف بنغلاديشيًا من ١١ رقمًا",selected:"الباقة المختارة",footerText:"خدمة واي فاي محلية",language:"বাংলা",phonePlaceholder:"01XXXXXXXXX",trxPlaceholder:"أدخل رقم المعاملة"}
+bn:{eyebrow:"LOCAL WIFI SERVICE",heroTitle:"দ্রুত ও সহজ WiFi, আপনার হাতেই",heroText:"আপনার প্রয়োজন অনুযায়ী প্যাকেজ বেছে নিন। পেমেন্টের তথ্য জমা দিন, যাচাই শেষে সংযোগ চালু করা হবে।",plansTitle:"আপনার WiFi প্যাকেজ",plansSub:"সাশ্রয়ী প্যাকেজ থেকে বেছে নিন",instantNote:"সহজ পেমেন্ট • দ্রুত যাচাই",shortUse:"স্বল্প সময়",hour:"১ ঘণ্টা",only:"/ প্যাকেজ",hourDesc:"দ্রুত কাজ বা অল্প সময়ের ব্যবহারের জন্য।",dailyUse:"প্রতিদিনের ব্যবহার",day:"১ দিন",dayDesc:"সারাদিন অনলাইন থাকার সুবিধাজনক প্যাকেজ।",monthlyUse:"মাসিক ব্যবহার",month:"৩০ দিন",monthDesc:"নিয়মিত ব্যবহারের জন্য সাশ্রয়ী প্যাকেজ।",popular:"জনপ্রিয়",choose:"প্যাকেজ নিন",howTitle:"কীভাবে সংযোগ পাবেন?",howText:"প্যাকেজ নির্বাচন করে নিচের ধাপগুলো অনুসরণ করুন।",step1:"আপনার পছন্দের WiFi প্যাকেজ নির্বাচন করুন।",step2:"bKash বা Nagad দিয়ে পেমেন্ট করুন।",step3:"মোবাইল নম্বর ও Transaction ID জমা দিন।",step4:"অ্যাডমিন পেমেন্ট যাচাই করার পর সংযোগ চালু করবেন।",paymentTitle:"পেমেন্ট তথ্য জমা দিন",paymentSub:"সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন।",selectFirst:"প্রথমে একটি প্যাকেজ নির্বাচন করুন।",phoneLabel:"মোবাইল নম্বর",methodLabel:"পেমেন্ট মাধ্যম",trxLabel:"Transaction ID",submit:"পেমেন্ট তথ্য জমা দিন",hint:"Transaction ID জমা দিলেই পেমেন্ট নিশ্চিত হয় না। অ্যাডমিন যাচাই করার পর সংযোগ চালু হবে।",sending:"জমা হচ্ছে...",wait:"অনুগ্রহ করে অপেক্ষা করুন...",sent:"অনুরোধ পাঠানো হয়েছে। পেমেন্ট যাচাই না হওয়া পর্যন্ত সংযোগ নিশ্চিত নয়।",connectionError:"সংযোগে সমস্যা হয়েছে। আবার চেষ্টা করুন।",chooseAlert:"আগে একটি প্যাকেজ নির্বাচন করুন।",phoneTitle:"১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন",selected:"নির্বাচিত প্যাকেজ",footerText:"আপনার স্থানীয় WiFi সেবা",featureTitle:"আমাদের সেবার সুবিধা",feature1:"দ্রুত ইন্টারনেট",feature2:"নিরাপদ সংযোগ",feature3:"সহজ WiFi ব্যবহার",language:"العربية",phonePlaceholder:"01XXXXXXXXX",trxPlaceholder:"আপনার Transaction ID"},
+ar:{eyebrow:"خدمة واي فاي محلية",heroTitle:"إنترنت سريع وسهل بين يديك",heroText:"اختر الباقة المناسبة لك وأرسل معلومات الدفع. سيتم تفعيل الاتصال بعد التحقق.",plansTitle:"باقات الواي فاي",plansSub:"اختر الباقة المناسبة بسعر مناسب",instantNote:"دفع سهل • تحقق سريع",shortUse:"استخدام قصير",hour:"ساعة واحدة",only:"/ الباقة",hourDesc:"للمهام السريعة أو الاستخدام لفترة قصيرة.",dailyUse:"استخدام يومي",day:"يوم واحد",dayDesc:"باقة مناسبة للبقاء متصلاً طوال اليوم.",monthlyUse:"استخدام شهري",month:"٣٠ يومًا",monthDesc:"باقة اقتصادية للاستخدام المنتظم.",popular:"الأكثر شيوعًا",choose:"اختر الباقة",howTitle:"كيف تحصل على الاتصال؟",howText:"اختر باقتك واتبع الخطوات التالية.",step1:"اختر باقة الواي فاي المناسبة.",step2:"ادفع باستخدام bKash أو Nagad.",step3:"أرسل رقم الهاتف ورقم المعاملة.",step4:"سيتم تفعيل الاتصال بعد مراجعة الدفع من المسؤول.",paymentTitle:"إرسال معلومات الدفع",paymentSub:"يرجى ملء النموذج بمعلومات صحيحة.",selectFirst:"يرجى اختيار باقة أولاً.",phoneLabel:"رقم الهاتف",methodLabel:"طريقة الدفع",trxLabel:"رقم المعاملة",submit:"إرسال معلومات الدفع",hint:"إرسال رقم المعاملة لا يؤكد الدفع. سيتم تفعيل الاتصال بعد التحقق من المسؤول.",sending:"جارٍ الإرسال...",wait:"يرجى الانتظار...",sent:"تم إرسال الطلب. لم يتم تأكيد الاتصال حتى يتم التحقق من الدفع.",connectionError:"حدث خطأ في الاتصال. حاول مرة أخرى.",chooseAlert:"يرجى اختيار باقة أولاً.",phoneTitle:"أدخل رقم هاتف بنغلاديشيًا من ١١ رقمًا",selected:"الباقة المختارة",footerText:"خدمة واي فاي محلية",featureTitle:"مميزات الخدمة",feature1:"إنترنت سريع",feature2:"اتصال آمن",feature3:"استخدام واي فاي سهل",language:"বাংলা",phonePlaceholder:"01XXXXXXXXX",trxPlaceholder:"أدخل رقم المعاملة"}
 };
 let language="bn",packageKey="",amount=0;
 const packageLabels={bn:{hour:"১ ঘণ্টা",day:"১ দিন",month:"৩০ দিন"},ar:{hour:"ساعة واحدة",day:"يوم واحد",month:"٣٠ يومًا"}};
